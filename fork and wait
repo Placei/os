@@ -69,6 +69,8 @@ int main()
         wait(NULL);
         printf("Parent: Child process completed.\n");
     }
+   return 0;
+}
 
 
 
@@ -89,5 +91,4 @@ Sorted by Child: 10 20 30 40 50
 
 Parent: Child process completed.
 
-    return 0;
-}
+    
