@@ -1,0 +1,63 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, head, i, j, temp, total = 0;
+
+    printf("Enter number of requests: ");
+    scanf("%d", &n);
+
+    int a[n];
+
+    printf("Enter request sequence: ");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Enter initial head position: ");
+    scanf("%d", &head);
+
+    // Sort requests in ascending order
+    for(i = 0; i < n-1; i++)
+    {
+        for(j = i+1; j < n; j++)
+        {
+            if(a[i] > a[j])
+            {
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+
+    // Find first request greater than head
+    for(i = 0; i < n; i++)
+    {
+        if(a[i] >= head)
+            break;
+    }
+
+    printf("\nSeek Sequence: %d", head);
+
+    // Move towards higher cylinder numbers
+    for(j = i; j < n; j++)
+    {
+        total += abs(a[j] - head);
+        head = a[j];
+        printf(" -> %d", head);
+    }
+
+    // Circular jump to lowest request
+    for(j = 0; j < i; j++)
+    {
+        total += abs(a[j] - head);
+        head = a[j];
+        printf(" -> %d", head);
+    }
+
+    printf("\nTotal Head Movement = %d", total);
+
+    return 0;
+}
