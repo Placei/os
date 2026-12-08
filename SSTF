@@ -1,0 +1,48 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, head, a[20], visited[20] = {0};
+    int i, j, min, pos, seek = 0, cur;
+
+    printf("Enter number of requests: ");
+    scanf("%d", &n);
+
+    printf("Enter request sequence: ");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Enter initial head position: ");
+    scanf("%d", &head);
+
+    cur = head;
+
+    printf("Seek Sequence: %d", cur);
+
+    for(i = 0; i < n; i++)
+    {
+        min = 9999;
+        pos = -1;
+
+        for(j = 0; j < n; j++)
+        {
+            if(!visited[j] && abs(a[j] - cur) < min)
+            {
+                min = abs(a[j] - cur);
+                pos = j;
+            }
+        }
+
+        visited[pos] = 1;
+        seek += abs(a[pos] - cur);
+        cur = a[pos];
+
+        printf(" -> %d", cur);
+    }
+
+    printf("\nTotal Seek Operations = %d\n", seek);
+
+    return 0;
+}
