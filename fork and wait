@@ -70,5 +70,24 @@ int main()
         printf("Parent: Child process completed.\n");
     }
 
+
+
+
+
+
+
+Enter number of integers: 5
+Enter integers: 50 10 40 20 30
+
+Parent Process
+Parent PID: 2500
+Sorted by Parent: 10 20 30 40 50
+
+Child Process
+Child PID: 2501
+Sorted by Child: 10 20 30 40 50
+
+Parent: Child process completed.
+
     return 0;
 }
