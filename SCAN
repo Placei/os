@@ -1,0 +1,69 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, head, i, j, temp;
+    int disk_size, seek = 0, current;
+
+    printf("Enter number of requests: ");
+    scanf("%d", &n);
+
+    int a[n];
+
+    printf("Enter disk size: ");
+    scanf("%d", &disk_size);
+
+    printf("Enter request queue: ");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Enter initial head position: ");
+    scanf("%d", &head);
+
+    // Sort requests
+    for(i = 0; i < n-1; i++)
+        for(j = i+1; j < n; j++)
+            if(a[i] > a[j])
+            {
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+
+    current = head;
+
+    printf("\nSeek Sequence: %d", head);
+
+    // Move towards higher cylinders (away from spindle)
+    for(i = 0; i < n; i++)
+    {
+        if(a[i] >= head)
+        {
+            seek += abs(current - a[i]);
+            current = a[i];
+            printf(" -> %d", current);
+        }
+    }
+
+    // Go to the end of disk
+    seek += abs(current - (disk_size - 1));
+    current = disk_size - 1;
+    printf(" -> %d", current);
+
+    // Reverse direction
+    for(i = n-1; i >= 0; i--)
+    {
+        if(a[i] < head)
+        {
+            seek += abs(current - a[i]);
+            current = a[i];
+            printf(" -> %d", current);
+        }
+    }
+
+    printf("\nTotal Seek Operations = %d", seek);
+
+    return 0;
+}
